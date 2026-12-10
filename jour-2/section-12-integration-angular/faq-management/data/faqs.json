@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "question": "who did what ?",
+    "answer": "Réponse mise à jour via PUT /api/faqs/1.",
+    "rubriqueId": 1
+  },
+  {
+    "id": 2,
+    "question": "Qu'est-ce qu'une API REST ?",
+    "answer": "Une interface utilisant les verbes HTTP (GET, POST, PUT, DELETE) et le format JSON autour de ressources.",
+    "rubriqueId": 2
+  },
+  {
+    "id": 3,
+    "question": "À quoi sert un code HTTP 201 ?",
+    "answer": "Il confirme la création réussie d'une nouvelle ressource côté serveur.",
+    "rubriqueId": 2
+  }
+]

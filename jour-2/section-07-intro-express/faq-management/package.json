@@ -1,0 +1,27 @@
+{
+  "name": "faq-management",
+  "version": "1.0.0",
+  "description": "Projet pédagogique FAQ Management - Formation Node.js, Express et Angular",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsc && node dist/server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "typescript",
+    "faq",
+    "formation"
+  ],
+  "license": "ISC",
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3"
+  }
+}

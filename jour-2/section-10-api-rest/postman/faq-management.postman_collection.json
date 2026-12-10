@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "FAQ Management API (Formation Node.js & Express)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "2. Lister toutes les FAQ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/faqs"
+      }
+    },
+    {
+      "name": "3. Filtrer par rubriqueId et search",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/faqs?rubriqueId=2&search=REST"
+      }
+    },
+    {
+      "name": "4. Consulter une FAQ par ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/faqs/1"
+      }
+    },
+    {
+      "name": "5. Créer une FAQ (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"Comment tester une API REST ?\",\n  \"answer\": \"Avec Postman ou Thunder Client en vérifiant les codes HTTP et le JSON.\",\n  \"rubriqueId\": 2\n}"
+        },
+        "url": "{{baseUrl}}/api/faqs"
+      }
+    },
+    {
+      "name": "6. Modifier une FAQ (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answer\": \"Réponse mise à jour via PUT /api/faqs/1.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/faqs/1"
+      }
+    },
+    {
+      "name": "7. Supprimer une FAQ (204)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/faqs/3"
+      }
+    },
+    {
+      "name": "8. Cas d'erreur - Validation (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"\",\n  \"answer\": \"Réponse sans question\",\n  \"rubriqueId\": -1\n}"
+        },
+        "url": "{{baseUrl}}/api/faqs"
+      }
+    },
+    {
+      "name": "9. Cas d'erreur - Introuvable (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/faqs/999"
+      }
+    }
+  ]
+}
